@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+</head>
+<body>
+
+    <form id="miFormulario">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre"><br><br>
+
+        <label for="edad">Edad:</label>
+        <input type="text" id="edad" name="edad"><br><br>
+
+        <button type="button" id="btnGet">Enviar (GET - misma página)</button>
+        <button type="button" id="btnPost">Enviar (POST - nueva ventana)</button>
+    </form>
+
+    <script>
+        function validarCampos() {
+            var nombre = document.getElementById("nombre").value.trim();
+            var edad = document.getElementById("edad").value.trim();
+
+            if (nombre === "" || edad === "") {
+                alert("Los campos 'Nombre' y 'Edad' no pueden estar vacíos.");
+                return false;
+            }
+            return true;
+        }
+
+        function enviarGet() {
+            if (validarCampos()) {
+                var form = document.getElementById("miFormulario");
+                form.action = "formulario01.html";
+                form.method = "get";
+                form.target = "_self";
+                form.submit();
+            }
+        }
+
+        function enviarPost() {
+            if (validarCampos()) {
+                var form = document.getElementById("miFormulario");
+                form.action = "formulario02.html";
+                form.method = "post";
+                form.target = "_blank";
+                form.submit();
+            }
+        }
+
+        document.getElementById("btnGet").addEventListener("click", enviarGet);
+        document.getElementById("btnPost").addEventListener("click", enviarPost);
+    </script>
+
+</body>
+</html>

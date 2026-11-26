@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos Caja de Texto</title>
+</head>
+<body>
+    <input type="text" id="in">
+    <div>
+        <p>KeyDown:</p>
+        <p id="kd">0</p>
+    </div>
+    <div>
+        <p>KeyPress:</p>
+        <p id="kp">0</p>
+    </div>
+    <div>
+        <p>Change:</p>
+        <p id="c">0</p>
+    </div>
+    <div>
+        <p>KeyUp:</p>
+        <p id="ku">0</p>
+    </div>
+    <div>
+        <p>Input:</p>
+        <p id="i">0</p>
+    </div>
+    <script>
+        var input = document.getElementById("in");
+        var elementoKd = document.getElementById("kd");
+        var elementoKp = document.getElementById("kp");
+        var elementoC = document.getElementById("c");
+        var elementoKu = document.getElementById("ku");
+        var elementoI = document.getElementById("i");
+
+        input.addEventListener("keydown", function () {
+            elementoKd.textContent = input.value;
+        });
+
+        input.addEventListener("keypress", function () {
+            elementoKp.textContent = input.value;
+        });
+
+        input.addEventListener("change", function () {
+            elementoC.textContent = input.value;
+        });
+
+        input.addEventListener("keyup", function () {
+            elementoKu.textContent = input.value;
+        });
+
+        input.addEventListener("input", function () {
+            elementoI.textContent = input.value;
+        });
+    </script>
+</body>
+</html>

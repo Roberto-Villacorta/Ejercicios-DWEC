@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Botón Esquivo</title>
+</head>
+<body>
+
+    <button id="boton">Botón</button>
+
+    <script>
+        const boton = document.getElementById("boton");
+        boton.style.position = "absolute";
+
+        boton.addEventListener("mouseover", function () {
+            const maxX = window.innerWidth - boton.offsetWidth;
+            const maxY = window.innerHeight - boton.offsetHeight;
+
+            const randomX = Math.floor(Math.random() * Math.max(0, maxX));
+            const randomY = Math.floor(Math.random() * Math.max(0, maxY));
+
+            boton.style.left = randomX + "px";
+            boton.style.top = randomY + "px";
+        });
+    </script>
+
+</body>
+</html>

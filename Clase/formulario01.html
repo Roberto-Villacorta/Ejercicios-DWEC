@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario 01</title>
+</head>
+<body>
+    <h1>Formulario 01 (Enviado por GET)</h1>
+    <div id="datos"></div>
+
+    <script>
+        var parametros = new URLSearchParams(window.location.search);
+        var nombre = parametros.get("nombre");
+        var edad = parametros.get("edad");
+
+        var contenedor = document.getElementById("datos");
+        if (nombre !== null || edad !== null) {
+            contenedor.innerHTML = "<p><strong>Nombre recibido:</strong> " + (nombre || "") + "</p>" +
+                                   "<p><strong>Edad recibida:</strong> " + (edad || "") + "</p>";
+        } else {
+            contenedor.innerHTML = "<p>No se han recibido datos en la URL.</p>";
+        }
+    </script>
+</body>
+</html>
