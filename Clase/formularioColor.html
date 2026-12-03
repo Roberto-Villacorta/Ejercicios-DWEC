@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colores</title>
+</head>
+<body>
+    <form id="color">
+        <div>
+            <input type="radio" name="a" id="white" checked> Blanco <br>
+            <input type="radio" name="a" id="red"> Rojo <br>
+            <input type="radio" name="a" id="green"> Verde <br>
+            <input type="radio" name="a" id="blue"> Azul <br>
+        </div>
+        <hr>
+        <div>
+            <input type="radio" name="b" id="yellow" checked> Amarillo <br>
+            <input type="radio" name="b" id="turquoise"> Turquesa <br>
+            <input type="radio" name="b" id="black"> Negro <br>
+            <input type="radio" name="b" id="purple"> Morado <br>
+        </div>
+        <hr>
+        <div id="r1" style="width: 500px; height: 500px; border: 1px solid black; background-color: white;">
+        </div>
+        <hr>
+
+        <div id="r2"  style="width: 500px; height: 500px; border: 1px solid black; background-color: white;">
+        </div>
+    </form>
+
+    <script>
+        const radiosA = document.querySelectorAll('input[name="a"]');
+        const radiosB = document.querySelectorAll('input[name="b"]');
+
+        const r1 = document.getElementById("r1");
+        const r2 = document.getElementById("r2");
+        radiosA.forEach(radio => {
+            radio.addEventListener("change", function() {
+                r1.style.backgroundColor = this.id;
+            });
+        });
+        radiosB.forEach(radio => {
+            radio.addEventListener("change", function() {
+                r2.style.backgroundColor = this.id;
+                const texto = document.createElement("p");
+                texto.textContent = "Se ha cambiado el color a " + this.id;
+                r2.appendChild(texto);
+
+            });
+        });
+    </script>
+</body>
+</html>
