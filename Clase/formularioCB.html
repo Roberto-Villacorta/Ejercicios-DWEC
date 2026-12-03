@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Suscripción al boletín</title>
+</head>
+
+<body>
+
+<form id="formulario">
+
+    <p>Desea suscribirse a nuestro boletín de novedades</p>
+
+    <div class="opciones">
+        <label>
+            <input type="radio" name="suscripcion" value="si" checked>
+            Sí, quiero suscribirme.
+        </label>
+       
+        <label>
+            <input type="radio" name="suscripcion" value="no" >
+            No, gracias.
+        </label>
+    </div>
+
+    <div class="temas" id="temas">
+
+        <p>Seleccione uno o más temas que le gustaría recibir información:</p>
+
+        <label>
+            <input type="checkbox" name="tema" value="arte">
+            Arte y Cultura
+        </label>
+
+        <label>
+            <input type="checkbox" name="tema" value="ciencia">
+            Ciencia
+        </label>
+
+        <label>
+            <input type="checkbox" name="tema" value="musica">
+            Música
+        </label>
+
+    </div>
+
+    <p id="mensaje"></p>
+
+    <button type="submit">Continuar</button>
+
+</form>
+
+<script>
+    const radios = document.querySelectorAll(
+        'input[name="suscripcion"]'
+    );
+
+    const temas = document.getElementById("temas");
+    const mensaje = document.getElementById("mensaje");
+    const formulario = document.getElementById("formulario");
+
+    // Mostrar u ocultar los temas
+    radios.forEach(radio => {
+        radio.addEventListener("change", function() {
+
+            mensaje.textContent = "";
+
+            if (this.value === "si") {
+                temas.style.display = "block";
+            } else {
+                temas.style.display = "none";
+
+                // Desmarcar todos los temas
+                document.querySelectorAll(
+                    'input[name="tema"]'
+                ).forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+            }
+        });
+    });
+
+    // Validar el formulario
+    formulario.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const suscripcion = document.querySelector(
+            'input[name="suscripcion"]:checked'
+        );
+
+        if (!suscripcion) {
+            mensaje.textContent =
+                "Debe seleccionar una opción.";
+            return;
+        }
+
+        if (suscripcion.value === "si") {
+
+            const temaSeleccionado = document.querySelector(
+                'input[name="tema"]:checked'
+            );
+
+            if (!temaSeleccionado) {
+                mensaje.textContent =
+                    "Debe seleccionar al menos un tema.";
+                return;
+            }
+        }
+
+        mensaje.style.color = "green";
+        mensaje.textContent =
+            "Formulario completado correctamente.";
+    });
+</script>
+
+</body>
+</html>

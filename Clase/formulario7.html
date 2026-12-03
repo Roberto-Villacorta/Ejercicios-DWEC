@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario con Validación y Selección</title>
+</head>
+<body>
+
+    <form id="formulario">
+        <div>
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" name="usuario">
+        </div>
+        <br>
+        <div>
+            <label for="clave">Apellido:</label>
+            <input type="text" id="clave" name="clave" disabled>
+        </div>
+        <br>
+        <div>
+            <label for="dir">Dirección:</label>
+            <input type="text" id="dir" name="dir" disabled>
+        </div>
+        <br>
+        <div>
+            <button type="submit" id="btnValidar" disabled>Validar</button>
+            <button type="button" id="btnSeleccion">Mostrar Selección</button>
+        </div>
+    </form>
+
+    <br>
+    <div id="resultado"></div>
+
+    <script>
+        var inputUsuario = document.getElementById("usuario");
+        var inputClave = document.getElementById("clave");
+        var inputDir = document.getElementById("dir");
+        var btnValidar = document.getElementById("btnValidar");
+        var btnSeleccion = document.getElementById("btnSeleccion");
+        var divResultado = document.getElementById("resultado");
+
+        var ultimoCampoActivo = inputUsuario;
+
+        // Comprueba y actualiza los estados de activación de los campos y del botón validar
+        function actualizarEstados() {
+            var valorUsuario = inputUsuario.value.trim();
+            var valorClave = inputClave.value.trim();
+            var valorDir = inputDir.value.trim();
+
+            // Cada campo se activa solo si todos los anteriores tienen texto
+            inputClave.disabled = (valorUsuario === "");
+            inputDir.disabled = (valorUsuario === "" || valorClave === "");
+
+            // El botón vali   dar se desactiva si cualquiera de los campos está vacío
+            btnValidar.disabled = (valorUsuario === "" || valorClave === "" || valorDir === "");
+        }
+
+        // Registrar el último campo enfocado
+        inputUsuario.addEventListener("focus", function () {
+            ultimoCampoActivo = inputUsuario;
+        });
+        inputClave.addEventListener("focus", function () {
+            ultimoCampoActivo = inputClave;
+        });
+        inputDir.addEventListener("focus", function () {
+            ultimoCampoActivo = inputDir;
+        });
+
+        // Escuchar cambios en los inputs
+        inputUsuario.addEventListener("input", actualizarEstados);
+        inputClave.addEventListener("input", actualizarEstados);
+        inputDir.addEventListener("input", actualizarEstados);
+
+        // Prevenir que el clic en el botón deseleccione el texto en el input
+        btnSeleccion.addEventListener("mousedown", function (e) {
+            e.preventDefault();
+        });
+
+        // Mostrar el texto seleccionado junto con el índice de inicio y fin
+        btnSeleccion.addEventListener("click", function () {
+            var campos = [
+                { input: inputUsuario, nombre: "Usuario" },
+                { input: inputClave, nombre: "Apellido" },
+                { input: inputDir, nombre: "Dirección" }
+            ];
+
+            var campo = ultimoCampoActivo;
+            var nombreCampo = "Usuario";
+
+            for (var i = 0; i < campos.length; i++) {
+                if (campos[i].input === ultimoCampoActivo) {
+                    nombreCampo = campos[i].nombre;
+                    break;
+                }
+            }
+
+            // Si algún campo tiene una selección activa, usamos ese
+            for (var j = 0; j < campos.length; j++) {
+                if (!campos[j].input.disabled && campos[j].input.selectionEnd > campos[j].input.selectionStart) {
+                    campo = campos[j].input;
+                    nombreCampo = campos[j].nombre;
+                    break;
+                }
+            }
+
+            var inicio = campo.selectionStart;
+            var fin = campo.selectionEnd;
+            var textoSeleccionado = campo.value.substring(inicio, fin);
+
+            var mensaje = "";
+            if (fin > inicio) {
+                mensaje = "Campo: " + nombreCampo + "\n" +
+                          "Texto seleccionado: \"" + textoSeleccionado + "\"\n" +
+                          "Índice de inicio: " + inicio + "\n" +
+                          "Índice de fin: " + fin;
+
+                divResultado.innerHTML = "<p><strong>Campo:</strong> " + nombreCampo + "</p>" +
+                                         "<p><strong>Texto seleccionado:</strong> \"" + textoSeleccionado + "\"</p>" +
+                                         "<p><strong>Índice de inicio:</strong> " + inicio + "</p>" +
+                                         "<p><strong>Índice de fin:</strong> " + fin + "</p>";
+            } else {
+                mensaje = "No hay texto seleccionado en el campo " + nombreCampo + ".\n" +
+                          "Posición del cursor: " + inicio;
+
+                divResultado.innerHTML = "<p>No hay texto seleccionado en el campo <strong>" + nombreCampo + "</strong>.</p>" +
+                                         "<p>Posición del cursor: " + inicio + "</p>";
+            }
+
+            alert(mensaje);
+        });
+
+        // Evento al pulsar validar
+        document.getElementById("formulario").addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("¡Formulario validado con éxito!\nUsuario: " + inputUsuario.value);
+        });
+
+        // Inicializar estado al cargar la página
+        actualizarEstados();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validación de Formulario</title>
+</head>
+<body>
+     <form id="formulario">
+        <div>
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" name="usuario">
+            <div id="userErr" style="display: none;"></div>
+        </div>
+        <br>
+        <div>
+            <label for="clave">Apellido:</label>
+            <input type="text" id="clave" name="clave" disabled>
+            <div id="claveErr" style="display: none;"></div>
+        </div>
+        <br>
+        <div>
+            <label for="dir">Dirección:</label>
+            <input type="text" id="dir" name="dir" disabled>
+            <div id="dirErr" style="display: none;"></div>
+        </div>
+        <br>
+         <div>
+            <label for="num">Número:</label>
+            <input type="text" id="num" name="num" disabled>
+            <div id="numErr" style="display: none;"></div>
+        </div>
+        <br>
+        <div>
+            <button type="submit" id="btnValidar" disabled>Validar</button>
+            <button type="button" id="btnSeleccion">Mostrar Selección</button>
+        </div>
+    </form>
+    <br>
+    <div id="resultado"></div>
+
+    <script>
+        var formulario = document.getElementById("formulario");
+        var inputUsuario = document.getElementById("usuario");
+        var inputClave = document.getElementById("clave");
+        var inputDir = document.getElementById("dir");
+        var inputNum = document.getElementById("num");
+        var btnValidar = document.getElementById("btnValidar");
+        var btnSeleccion = document.getElementById("btnSeleccion");
+        var divResultado = document.getElementById("resultado");
+
+        var ultimoCampoActivo = inputUsuario;
+
+        var campos = [
+            {
+                input: inputUsuario,
+                errDiv: document.getElementById("userErr"),
+                nombre: "Usuario",
+                tocado: false,
+                validar: function (valor) {
+                    if (valor === "") {
+                        return "El usuario no puede estar vacío.";
+                    }
+                    if (valor.length < 3) {
+                        return "El usuario debe tener al menos 3 caracteres.";
+                    }
+                    if (!/^[a-zA-Z0-9ÁÉÍÓÚáéíóúÜüÑñ._\-\s]+$/.test(valor)) {
+                        return "El usuario contiene caracteres no válidos.";
+                    }
+                    return "";
+                }
+            },
+            {
+                input: inputClave,
+                errDiv: document.getElementById("claveErr"),
+                nombre: "Apellido",
+                tocado: false,
+                validar: function (valor) {
+                    if (valor === "") {
+                        return "El apellido no puede estar vacío.";
+                    }
+                    if (valor.length < 2) {
+                        return "El apellido debe tener al menos 2 caracteres.";
+                    }
+                    if (!/^[a-zA-ZÁÉÍÓÚáéíóúÜüÑñ\s-]+$/.test(valor)) {
+                        return "El apellido solo puede contener letras, espacios o guiones.";
+                    }
+                    return "";
+                }
+            },
+            {
+                input: inputDir,
+                errDiv: document.getElementById("dirErr"),
+                nombre: "Dirección",
+                tocado: false,
+                validar: function (valor) {
+                    if (valor === "") {
+                        return "La dirección no puede estar vacía.";
+                    }
+                    if (valor.length < 3) {
+                        return "La dirección debe tener al menos 3 caracteres.";
+                    }
+                    if (!/^[a-zA-Z0-9ÁÉÍÓÚáéíóúÜüÑñ\s.,ºª\-\/]+$/.test(valor)) {
+                        return "La dirección contiene caracteres no válidos.";
+                    }
+                    return "";
+                }
+            },
+            {
+                input: inputNum,
+                errDiv: document.getElementById("numErr"),
+                nombre: "Número",
+                tocado: false,
+                validar: function (valor) {
+                    if (valor === "") {
+                        return "El número no puede estar vacío.";
+                    }
+                    if (!/^\d+$/.test(valor) || parseInt(valor, 10) <= 0) {
+                        return "El número debe ser un entero positivo.";
+                    }
+                    return "";
+                }
+            }
+        ];
+
+        function mostrarError(errDiv, mensaje) {
+            if (mensaje !== "") {
+                errDiv.textContent = mensaje;
+                errDiv.style.color = "red";
+                errDiv.style.display = "block";
+            } else {
+                errDiv.textContent = "";
+                errDiv.style.display = "none";
+            }
+        }
+
+        function comprobarError() {
+            var todosAnterioresValidos = true;
+
+            for (var i = 0; i < campos.length; i++) {
+                var campo = campos[i];
+
+                if (!todosAnterioresValidos) {
+                    campo.input.disabled = true;
+                    mostrarError(campo.errDiv, "");
+                    continue;
+                }
+
+                campo.input.disabled = false;
+                var error = campo.validar(campo.input.value.trim());
+
+                if (error !== "") {
+                    mostrarError(campo.errDiv, campo.tocado ? error : "");
+                    todosAnterioresValidos = false;
+                } else {
+                    mostrarError(campo.errDiv, "");
+                }
+            }
+
+            btnValidar.disabled = !todosAnterioresValidos;
+        }
+
+        // Registrar eventos en cada campo
+        campos.forEach(function (campo) {
+            campo.input.addEventListener("focus", function () {
+                ultimoCampoActivo = campo.input;
+            });
+            campo.input.addEventListener("input", function () {
+                campo.tocado = true;
+                comprobarError();
+            });
+            campo.input.addEventListener("blur", function () {
+                campo.tocado = true;
+                comprobarError();
+            });
+        });
+
+        // Prevenir que el clic en el botón deseleccione el texto en el input
+        btnSeleccion.addEventListener("mousedown", function (e) {
+            e.preventDefault();
+        });
+
+        // Mostrar el texto seleccionado junto con el índice de inicio y fin
+        btnSeleccion.addEventListener("click", function () {
+            var campoSeleccionado = ultimoCampoActivo;
+            var nombreCampo = "Usuario";
+
+            for (var i = 0; i < campos.length; i++) {
+                if (campos[i].input === ultimoCampoActivo) {
+                    nombreCampo = campos[i].nombre;
+                    break;
+                }
+            }
+
+            for (var j = 0; j < campos.length; j++) {
+                var actual = campos[j].input;
+                if (!actual.disabled && actual.selectionEnd > actual.selectionStart) {
+                    campoSeleccionado = actual;
+                    nombreCampo = campos[j].nombre;
+                    break;
+                }
+            }
+
+            var inicio = campoSeleccionado.selectionStart;
+            var fin = campoSeleccionado.selectionEnd;
+            var textoSeleccionado = campoSeleccionado.value.substring(inicio, fin);
+
+            if (fin > inicio) {
+                divResultado.innerHTML = "<p><strong>Campo:</strong> " + nombreCampo + "</p>" +
+                                         "<p><strong>Texto seleccionado:</strong> \"" + textoSeleccionado + "\"</p>" +
+                                         "<p><strong>Índice de inicio:</strong> " + inicio + "</p>" +
+                                         "<p><strong>Índice de fin:</strong> " + fin + "</p>";
+            } else {
+                divResultado.innerHTML = "<p>No hay texto seleccionado en el campo <strong>" + nombreCampo + "</strong>.</p>" +
+                                         "<p>Posición del cursor: " + inicio + "</p>";
+            }
+        });
+
+        // Evento al pulsar validar
+        formulario.addEventListener("submit", function (e) {
+            e.preventDefault();
+            campos.forEach(function (campo) {
+                if (!campo.input.disabled) {
+                    campo.tocado = true;
+                }
+            });
+            comprobarError();
+
+            if (!btnValidar.disabled) {
+                divResultado.innerHTML = "<p style='color: green;'><strong>¡Formulario validado con éxito!</strong></p>";
+            }
+        });
+
+        // Inicializar estado al cargar la página
+        comprobarError();
+    </script>
+</body>
+</html>
