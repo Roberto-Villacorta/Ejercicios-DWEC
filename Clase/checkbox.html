@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elementos seleccionados</title>
+    <style>
+        .opciones label {
+            display: flex;
+            margin-bottom: 12px;
+        }
+        #resultado {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="opciones">
+        <label>
+            <input type="checkbox" name="ch[]" value="Opcion 1">
+            Opcion 1
+        </label>
+        <label>
+            <input type="checkbox" name="ch[]" value="Opcion 2">
+            Opcion 2
+        </label>
+        <label>
+            <input type="checkbox" name="ch[]" value="Opcion 3">
+            Opcion 3
+        </label>
+        <label>
+            <input type="checkbox" name="ch[]" value="Opcion 4">
+            Opcion 4
+        </label>
+    </div>
+    <button onclick="marcarTodos()">Marcar todos</button>
+    <button onclick="desmarcarTodos()">No marcar ninguno</button>
+    <br>
+    <button onclick="mostrarSeleccionados()">
+        Elementos Seleccionados
+    </button>
+    <br>
+    <div id="resultado">
+        Aquí se mostrarán los elementos seleccionados
+    </div>
+    <script>
+        function marcarTodos() {
+            let opciones = document.querySelectorAll(
+                'input[name="ch[]"]'
+            );
+
+            opciones.forEach(opcion => {
+                opcion.checked = true;
+            });
+        }
+
+        function desmarcarTodos() {
+            let opciones = document.querySelectorAll(
+                'input[name="ch[]"]'
+            );
+
+            opciones.forEach(opcion => {
+                opcion.checked = false;
+            });
+        }
+
+        function mostrarSeleccionados() {
+            let opciones = document.querySelectorAll(
+                'input[name="ch[]"]:checked'
+            );
+            let seleccionados = [];
+            opciones.forEach(opcion => {
+                seleccionados.push(opcion.value);
+            });
+            if(seleccionados.length > 0){
+                document.getElementById("resultado").innerHTML =
+                    "Elementos seleccionados: <br>" +
+                    seleccionados.join("<br>");
+            }
+            else{
+                document.getElementById("resultado").innerHTML = 
+                "Me cago en todo selecciona algo"
+            }
+            }
+    </script>
+</body>
+</html>
